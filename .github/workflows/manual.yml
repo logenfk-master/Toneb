@@ -1,0 +1,25 @@
+name: C/C++ CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:tonebench vst3
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target Tonebench_VST3
+      run: ./configure
+    - name: make
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target Tonebench_VST3
+    - name: make check
+      run: make check
+    - name: make distcheck
+      run: make distcheck
